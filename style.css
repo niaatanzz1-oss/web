@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Crumb Café — Mobile-First Complete Stylesheet (375px Optimized)
+   ========================================================================== */
+
+:root {
+  --bg-color: #FFFDF9;
+  --card-bg: #FFFFFF;
+  --text-color: #2C221E;
+  --primary-color: #5C3D2E;
+  --accent-color: #C87D55;
+  --secondary-bg: #F5EFEB;
+  --border-color: #E2D7CD;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Base Layout (Prevents Horizontal Scroll)
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation & Sticky Header
+   -------------------------------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  width: 100%;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* Hamburger Toggle — Guaranteed 48px x 48px Touch Target */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 8px;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Mobile Dropdown Menu */
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  flex-direction: column;
+  list-style: none;
+  padding: 0.5rem 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-links.active {
+  display: flex;
+}
+
+/* Nav Links — Guaranteed >= 48px Height Touch Target */
+.nav-links li a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  width: 100%;
+}
+
+.nav-links li a:hover,
+.nav-links li a:focus {
+  background-color: var(--secondary-bg);
+  color: var(--accent-color);
+}
+
+/* Desktop Navigation View (> 768px) */
+@media (min-width: 769px) {
+  .hamburger {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex !important;
+    position: static;
+    width: auto;
+    border: none;
+    box-shadow: none;
+    flex-direction: row;
+    gap: 0.25rem;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    min-height: 48px;
+    padding: 0 0.85rem;
+    border-radius: 4px;
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Container & Section Typography
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+section {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+h1, h2, h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.75rem;
+  word-wrap: break-word;
+}
+
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.section-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Section 1: Hero / Brand Tagline
+   -------------------------------------------------------------------------- */
+#hero {
+  text-align: center;
+  padding-top: 0.5rem;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Menu Table → Mobile Card Transformation
+   -------------------------------------------------------------------------- */
+.table-wrapper {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Mobile Card View (< 600px) */
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Hide Header Row Visually */
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  /* Each Row Transformed into a Card */
+  tr {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  td {
+    border: none;
+    padding: 0.2rem 0;
+  }
+
+  /* Item Title */
+  td:nth-child(1) {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+  }
+
+  /* Price */
+  td:nth-child(2) {
+    font-weight: 600;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Description */
+  td:nth-child(3) {
+    font-size: 0.9rem;
+    color: var(--text-color);
+  }
+}
+
+/* Standard Table View (>= 601px) */
+@media (min-width: 601px) {
+  .table-wrapper {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    text-align: left;
+  }
+
+  th, td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  th {
+    background-color: var(--secondary-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section 4: Space & Events
+   -------------------------------------------------------------------------- */
+ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.event-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.event-item p {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Section 5: Transport, Hours & Map Placeholder
+   -------------------------------------------------------------------------- */
+.info-block {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.info-block p {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.info-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* Map Placeholder Box */
+.map-placeholder {
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--secondary-bg);
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: 1.25rem;
+  box-sizing: border-box;
+}
+
+.map-placeholder .map-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.map-placeholder .map-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.map-placeholder .map-address {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Section 6: FAQ Accordion
+   -------------------------------------------------------------------------- */
+.faq-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Touch target >= 48px */
+.faq-question {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: left;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0.75rem 0 0.5rem 0;
+  color: var(--text-color);
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.9rem;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+.faq-icon {
+  font-size: 1.2rem;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Back-to-Top Button (48px x 48px Target)
+   -------------------------------------------------------------------------- */
+#back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  transition: background-color 0.2s ease;
+}
+
+#back-to-top.visible {
+  display: flex;
+}
+
+#back-to-top:hover,
+#back-to-top:focus {
+  background-color: var(--accent-color);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+footer {
+  background-color: var(--secondary-bg);
+  padding: 1.75rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+  border-top: 1px solid var(--border-color);
+}
+
+footer p {
+  margin-bottom: 0;
+}
